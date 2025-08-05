@@ -16,6 +16,7 @@ else
   echo "Welcome back, $username! You have played $games_played games, and your best game took $best_game guesses."
 fi
 
+
 secret_number=$(( RANDOM % 1000 + 1 ))
 guesses=0
 
@@ -23,6 +24,12 @@ echo "Guess the secret number between 1 and 1000:"
 
 while true; do
   read guess
+
+  if [[ ! $guess =~ ^[0-9]+$ ]]; then
+    echo "That is not an integer, guess again:"
+    continue
+  fi
+
   ((guesses++))
 
   if [[ $guess -eq $secret_number ]]; then
