@@ -15,3 +15,23 @@ else
   best_game=$($PSQL "SELECT MIN(guesses) FROM games WHERE user_id=$user_id")
   echo "Welcome back, $username! You have played $games_played games, and your best game took $best_game guesses."
 fi
+
+secret_number=$(( RANDOM % 1000 + 1 ))
+guesses=0
+
+echo "Guess the secret number between 1 and 1000:"
+
+while true; do
+  read guess
+  ((guesses++))
+
+  if [[ $guess -eq $secret_number ]]; then
+    echo "You guessed it in $guesses tries. The secret number was $secret_number. Nice job!"
+    $PSQL "INSERT INTO games(user_id, guesses, secret_number) VALUES($user_id, $guesses, $secret_number)" > /dev/null
+    break
+  elif [[ $guess -gt $secret_number ]]; then
+    echo "It's lower than that, guess again:"
+  else
+    echo "It's higher than that, guess again:"
+  fi
+done
